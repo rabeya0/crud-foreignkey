@@ -1,0 +1,36 @@
+{% extends 'master/base.html' %}
+
+{% block body %}
+ <div class="card">
+            <h2>Table View</h2>
+             <a href="{% url 'add_catagory' %}">add catagory</a>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>category_name</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    {% for i in catagory %}
+                 
+                        
+                    <tr>
+                        <td>{{forloop.counter}}</td>
+                        <td>{{i.category_name}}</td>
+                        <td>
+                            <a href="{% url 'edit_catagory' i.id %}">edit</a>
+                            <a href="{% url 'delete_catagory' i.id %}">delete</a>
+                        </td>
+                    </tr>
+                        
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    
+{% endblock body %}
+    

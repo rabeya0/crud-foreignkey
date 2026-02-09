@@ -1,0 +1,40 @@
+ {% extends 'master/base.html' %}
+ 
+ {% block body %}
+    
+
+    
+ <div class="card">
+            <h2>Table View</h2>
+            <a href="{% url 'addevent' %}">add event</a>
+            <table>
+                <thead>
+                    <tr>
+                       
+                        <th>event_title</th>
+                        <th>category</th>
+                        <th>description</th>
+                        <th>event_date</th>
+                        <th>status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                      {% for i in event %}
+                    <tr>
+                        <td>{{i.event_title}}</td>
+                        <td>{{i.category}}</td>
+                        <td>{{i.description}}</td>
+                        <td>{{i.event_date}}</td>
+                        <td>{{i.status}}</td>
+                        <td>
+                            <a href="{% url 'edit_event' i.id %}">edit</a>
+                            <a href="{% url 'delete_event' i.id %}">delete</a>
+                        </td>
+                          
+                    </tr>
+                   {% endfor %}
+                </tbody>
+            </table>
+        </div>
+         {% endblock body %}

@@ -1,0 +1,15 @@
+ {% extends 'master/base.html' %}
+ 
+ {% block body %}
+
+           <div class="card">
+            <h2>Create / Edit Form</h2>
+            <form method="POST">
+                {% csrf_token %}
+                {{event_form}}
+                <button class="btn btn-primary">Submit</button>
+            </form>
+        </div>
+
+ {% endblock body %}
+    
